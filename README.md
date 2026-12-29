@@ -46,17 +46,15 @@ az ml job create --file azure/pipeline.yml --set inputs.min_macro_f1=0.99 -g bug
 ## Run the application
 
 ```bash
-G="-g bug-triage"; W="-w bug-triage-ml"; AI=<your Azure AI resource name>
+G="-g bug-triage"; W="-w bug-triage-ml"; AZURE=<your Azure AI resource name>
 export ML_URL=$(az ml online-endpoint show -n bug-triage-ishani099 $G $W --query scoring_uri -o tsv)
 export ML_KEY=$(az ml online-endpoint get-credentials -n bug-triage-ishani099 $G $W --query primaryKey -o tsv)
-export AI_ENDPOINT=https://$AI.cognitiveservices.azure.com
-export AI_KEY=$(az cognitiveservices account keys list $G -n $AI --query key1 -o tsv)
+export AZURE_ENDPOINT=https://$AZURE.cognitiveservices.azure.com
+export AZURE_KEY=$(az cognitiveservices account keys list $G -n $AZURE --query key1 -o tsv)
 
 python3 -m app.triage events/report.json
 python3 -m app.triage events/report-sensitive.json
 python3 -m app.triage events/report-injection.json
 python3 -m app.triage events/report-ambiguous.json
-AI_MODEL=does-not-exist python3 -m app.triage events/report.json   # dependency failure
+AZURE_MODEL=does-not-exist python3 -m app.triage events/report.json   # dependency failure
 ```
-
-If **every** report is withheld, check the log line. Prompt Shields may not be offered in your region; `export PROMPT_SHIELD=off` then relies on the content filter built into the model deployment. Record that in the decision note.

@@ -51,8 +51,3 @@ Base: [rav94/sagemaker-ai-signal-to-action-workshop](https://github.com/rav94/sa
 - `tests/conftest.py`
 - `tests/test_gate.py`
 - `tests/test_triage.py`
-
-## Who did what
-The new and adapted files were drafted with AI assistance (Claude).
-
-My own work (complete before submitting): TODO.
