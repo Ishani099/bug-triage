@@ -1,0 +1,201 @@
+text,label
+The submit button on the signup page does nothing when clicked,frontend
+Dropdown menu is hidden behind the header on the dashboard,frontend
+Page layout breaks on small mobile screens,frontend
+Dark mode makes the text on the settings page unreadable,frontend
+The date picker shows the wrong month after scrolling,frontend
+Modal dialog cannot be closed with the escape key,frontend
+Images overlap the product description in Safari,frontend
+The loading spinner never disappears although the data has arrived on screen,frontend
+Form validation message appears under the wrong input field,frontend
+Clicking the back button leaves a blank white screen,frontend
+The chart legend is cut off on narrow windows,frontend
+Tooltip flickers when hovering over table rows,frontend
+Keyboard focus is lost after closing the sidebar,frontend
+The search box loses the typed text on every keystroke,frontend
+Icons are missing in the navigation bar on Firefox,frontend
+Table column headers are misaligned with the cells,frontend
+The React component rerenders endlessly and freezes the browser tab,frontend
+CSS animation stutters when opening the drawer,frontend
+Checkbox state is not updated visually after clicking,frontend
+The language switcher still shows English labels,frontend
+Infinite scroll loads the same cards twice on screen,frontend
+The upload progress bar jumps back to zero in the UI,frontend
+Text overflows outside the card container,frontend
+Browser console shows undefined is not a function when opening profile,frontend
+The toast notification covers the save button,frontend
+Autofill styling turns the login fields yellow and hides the placeholder,frontend
+Tabs do not highlight the active section,frontend
+The video player controls are invisible in fullscreen,frontend
+Scrolling is locked after the popup is dismissed,frontend
+The avatar image is stretched in the comments list,frontend
+Hover menu cannot be used on touch devices,frontend
+Print view of the invoice page cuts off the right side,frontend
+The theme toggle resets when I refresh the page,frontend
+Drag and drop reordering leaves a ghost item on the board,frontend
+Pagination buttons are greyed out on the first load of the grid,frontend
+The font renders very small on high resolution displays,frontend
+Client side routing shows 404 component for a valid link,frontend
+The multiselect widget clears selections when it loses focus,frontend
+Error banner stays visible after the input is corrected,frontend
+The map component renders as a grey box,frontend
+Accessibility screen reader announces the icon buttons as unlabeled,frontend
+The wizard next button is disabled even when all fields are filled,frontend
+Sticky footer hides the last row of the list,frontend
+JavaScript bundle throws a hydration mismatch warning on the home page,frontend
+The color picker opens off screen,frontend
+Double clicking the button opens two dialogs,frontend
+The breadcrumb trail shows the wrong page name,frontend
+Emoji picker does not scroll,frontend
+Skeleton placeholders remain after the list renders,frontend
+The responsive menu button does not respond on iPad,frontend
+The orders API returns a 500 error when the cart is empty,backend
+POST request to the users endpoint accepts an invalid email address,backend
+Authentication token expires immediately after login,backend
+The API responds with 200 even though the payment failed,backend
+Background worker crashes with a null pointer exception,backend
+The webhook handler processes the same event twice,backend
+Rate limiter blocks legitimate clients after a single request,backend
+Email notification job never runs after an account is created,backend
+The export endpoint times out for large accounts because of a slow loop,backend
+JSON response is missing the total price field,backend
+Server throws an unhandled exception when the upload has no file,backend
+Users with the viewer role can call the admin delete endpoint,backend
+The service returns stale values because the cache is never invalidated,backend
+Memory usage of the API process grows until it is killed,backend
+Currency rounding in the invoice calculation is off by one cent,backend
+The GraphQL resolver returns null for nested comments,backend
+Password reset link handler reports the token as invalid,backend
+The API ignores the page size query parameter,backend
+Race condition lets two users reserve the same seat,backend
+The scheduled report is generated with yesterday's totals due to timezone logic,backend
+Service returns 401 for a valid API key,backend
+The retry logic sends duplicate requests to the payment provider,backend
+File parsing fails for names with unicode characters in the upload service,backend
+The health endpoint reports ok while the message consumer is stopped,backend
+Discount business rule is applied twice on the server,backend
+The REST endpoint returns the wrong HTTP status for a missing resource,backend
+Session is not cleared on the server after logout,backend
+The queue consumer stops reading after a malformed message,backend
+Sorting parameter in the search API has no effect,backend
+CORS headers are missing from the API response,backend
+The controller does not validate negative quantities,backend
+Third party integration callback fails signature verification,backend
+The gRPC service returns deadline exceeded for simple calls,backend
+A thread deadlock hangs request processing,backend
+The API returns another customer's order when the id is changed,backend
+The serialization of dates in the response changed format,backend
+Bulk import service silently skips invalid records,backend
+The notification service sends the message to the wrong user,backend
+Large request bodies are rejected with an internal server error,backend
+The tax calculation function fails for zero rated items,backend
+Login endpoint is case sensitive for email addresses,backend
+The server logs a stack trace on every request to the profile route,backend
+Feature flag evaluation on the server ignores the user group,backend
+The PDF generation service produces empty files,backend
+The API accepts an expired coupon,backend
+Pagination cursor from the endpoint skips one item,backend
+The application server crashes on startup when an optional setting is absent,backend
+Idempotency key is ignored by the checkout service,backend
+The token refresh endpoint returns a validation error,backend
+Server side search handler escapes quotes twice,backend
+The reporting query takes five minutes because an index is missing,database
+Migration script fails when adding a not null column to the orders table,database
+Duplicate rows appear in the customers table despite the signup flow,database
+Deadlock detected between two transactions updating inventory,database
+The database connection pool is exhausted under load,database
+Foreign key constraint violation when deleting a project,database
+The nightly backup of the Postgres instance is incomplete,database
+Timestamps are stored without time zone in the events table,database
+A full table scan occurs on every search by email,database
+Replica lag makes recently saved records disappear on read,database
+The schema migration was applied twice and dropped a column,database
+Unicode names are stored as question marks in MySQL,database
+The stored procedure returns incorrect monthly aggregates,database
+Orphaned records remain after cascading delete,database
+The primary key sequence is out of sync after the data import,database
+Query planner chose a nested loop and the join is extremely slow,database
+Disk space of the database server is filled by old transaction logs,database
+The unique constraint on username is not enforced,database
+Vacuum has not run and table bloat is slowing queries,database
+Decimal precision is lost in the amount column,database
+The view returns rows from deleted tenants,database
+Long running transaction holds a lock on the accounts table,database
+MongoDB collection scan on the logs collection causes high CPU,database
+The rollback of the migration leaves the table half altered,database
+Index rebuild blocks all writes during business hours,database
+The ORM generates N plus one SELECT queries for invoices,database
+Data in the summary table does not match the source table,database
+Restoring from the snapshot loses the last hour of rows,database
+The column type varchar is too short and truncates addresses,database
+Query with GROUP BY returns different totals on each run,database
+Database reports too many connections error,database
+The read replica stopped replicating after a schema change,database
+Sorting by a nullable column puts empty rows first in the SQL result,database
+Partition for the new month was not created so inserts fail,database
+The seed data script inserts records with the wrong foreign keys,database
+Redis keys never expire and the store runs out of memory,database
+Transaction isolation allows a dirty read of the balance,database
+The SQL join duplicates rows in the sales report,database
+Database CPU spikes when the archive query runs,database
+Soft deleted records are still returned by the query,database
+The check constraint rejects valid negative adjustments in the ledger table,database
+Statistics are outdated so the optimizer ignores the index,database
+Collation mismatch error when joining two tables,database
+The materialized view has not been refreshed for days,database
+Inserting a batch of rows fails with a duplicate key error,database
+The data warehouse load job writes null into the region column,database
+Stored data is corrupted after the encoding conversion of the table,database
+Autoincrement id reached the integer limit,database
+The query returns no rows because the filter compares different data types,database
+Table locks during migration freeze all reads,database
+The CI pipeline fails at the docker build step,devops
+Deployment to staging hangs while waiting for the pods to become ready,devops
+Kubernetes containers restart in a loop after the release,devops
+The SSL certificate on the load balancer has expired,devops
+GitHub Actions workflow cannot assume the cloud deployment role,devops
+Autoscaling does not add instances when CPU is high,devops
+The DNS record still points to the old server,devops
+Terraform plan wants to destroy the production network,devops
+Build agent runs out of disk space,devops
+Environment variables are missing in the production container,devops
+The nginx reverse proxy returns 502 bad gateway after deploy,devops
+Monitoring alerts did not fire during the outage,devops
+Log shipping stopped and no logs appear in the central dashboard,devops
+The release was deployed with the wrong image tag,devops
+Secrets rotation broke the pipeline credentials,devops
+Firewall rule blocks traffic between the two subnets,devops
+The cron job on the server did not start after the machine rebooted,devops
+Helm chart upgrade fails with a timeout,devops
+The artifact registry rejects the push with access denied,devops
+Rollback of the release did not restore the previous container,devops
+Nodes in the cluster report memory pressure and evict pods,devops
+The blue green switch left traffic on the old environment,devops
+Jenkins job queue is stuck with no available executors,devops
+The CDN keeps serving the old build after release,devops
+Health checks fail and the load balancer removes every target,devops
+The cloud bill doubled because unused volumes were not deleted,devops
+Container image vulnerability scan blocks the release,devops
+The package cache in the build runner is corrupted,devops
+VPN connection to the private cluster drops every few minutes,devops
+The infrastructure stack update failed and is stuck rolling back,devops
+IAM policy change prevents the server from reading the storage bucket,devops
+The pipeline runs tests against the wrong environment,devops
+Zero downtime deployment causes a short outage during rollout,devops
+The server clock is out of sync because NTP is not configured,devops
+Ingress controller does not route the new subdomain,devops
+The nightly build is triggered twice by the scheduler,devops
+Docker compose services cannot resolve each other by name,devops
+Feature branch preview environments are not torn down,devops
+The canary release was promoted despite failing metrics,devops
+Port is already in use so the service container cannot start on the host,devops
+The staging environment is down after the infrastructure patching,devops
+Prometheus stopped scraping metrics from the new pods,devops
+The GitHub runner uses an outdated version of the toolchain in the workflow,devops
+Lambda deployment package exceeds the size limit in the release job,devops
+The Kubernetes secret was not mounted into the pod,devops
+Network timeout while pulling the base image on the build server,devops
+The lock on the Terraform state file is never released,devops
+Deployment script exits successfully even though a step failed,devops
+The autoscaler terminates instances while they are still draining,devops
+HTTPS redirect loop appears after the ingress configuration change,devops

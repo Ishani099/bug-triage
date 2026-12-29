@@ -1,0 +1,13 @@
+# Technical decision note
+
+**Architecture.** A CLI application calls a SageMaker real-time endpoint and Bedrock. Training, evaluation and registration run in SageMaker Pipelines. Deployment is a separate, manually started GitHub Actions workflow that uses short-lived OIDC credentials, so building a model never releases it. TF-IDF with logistic regression is enough for four classes: it is cheap, fast and easy to inspect. Bedrock uses the `us.amazon.nova-2-lite-v1:0` inference profile.
+
+**Registration and release criteria.** On 50 held-out reports: macro-F1 ≥ 0.75 (all teams matter equally) and every team's recall ≥ 0.65 (no team is silently neglected). Failing either stops the pipeline at a Fail step. A passing model is registered as `PendingManualApproval`; only an `Approved`, `Completed` package can be deployed, by exact ARN, with image digest pinned. The first baseline failed (macro-F1 0.729). The features were then chosen by 5-fold cross-validation on the training split only, and the thresholds were not changed; the chosen model scored 0.859 (weakest recall 0.75). Limitations: the data is synthetic and small, and the holdout was looked at for both attempts, so these figures overstate real-world accuracy.
+
+**Routing.** Scores below 0.30 go to manual triage. This value was picked from holdout scores for the prototype and would need tuning on real data.
+
+**Foundation model safety.** (1) Local masking of secrets, emails, phones, IDs, cards and IPs before any network call. (2) Guardrail: prompt-attack and content filters, name masking, secret blocking. (3) The report is sent as untrusted `guardContent`; the model has no tools. (4) Output must match an exact JSON schema and pass length, unsafe-command, link and PII checks; otherwise it is discarded. (5) Severity is a suggestion for a human and triggers nothing. Residual risk: names are not masked locally (they reach SageMaker and the ticket text), and pattern matching can miss unusual secrets.
+
+**Failure handling.** Timeouts and at most three attempts per call. Bedrock failure or rejected output: routing is kept, summary is empty, human review is flagged. SageMaker failure or low confidence: manual triage. Raw report text and guardrail traces are never logged.
+
+**Rollback and verification.** Find the previous `Approved` package in the registry and run the deploy workflow with its ARN (rollback box unchecked). Verify that the workflow succeeds, the endpoint is `InService`, `scripts/verify-endpoint.sh` shows the previous model archive, and the response carries the previous `modelVersion`. Then mark the bad package `Rejected` so it cannot be redeployed. The workshop's alarm-driven blue/green drill is retained as an option.
