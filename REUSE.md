@@ -1,42 +1,33 @@
 # Reused code and contributions
 
-Base: [rav94/sagemaker-ai-signal-to-action-workshop](https://github.com/rav94/sagemaker-ai-signal-to-action-workshop) by Ravindu Fernando, MIT licence (see `LICENSE`), commit `5454c52`.
+Base: [rav94/sagemaker-ai-signal-to-action-workshop](https://github.com/rav94/sagemaker-ai-signal-to-action-workshop) by Ravindu Fernando, MIT licence (see `LICENSE`), commit `5454c52`. The workshop targets AWS; the Azure pipeline, deployment and clients here are new.
 
 ## Reused unchanged
-- `.github/workflows/deploy-approved.yml`
 - `.gitignore`
 - `LICENSE`
-- `bootstrap.yaml`
-- `pipeline.yaml`
-- `requirements.txt`
 
 ## Reused and adapted
-Renamed to the bug triage domain; new features, gate with two criteria, unit-test job.
-- `.dockerignore`
 - `.github/workflows/ci.yml`
-- `Dockerfile`
+- `.github/workflows/deploy-approved.yml`
 - `README.md`
-- `github-deploy-iam.yaml`
-- `registry.yaml`
-- `scripts/deploy-approved.sh`
-- `scripts/deploy.sh`
-- `scripts/package-model.sh`
-- `scripts/pipeline-definition.py`
-- `scripts/setup-github-iam.sh`
-- `scripts/smoke-containers.sh`
+- `requirements.txt`
 - `src/dataset.py`
 - `src/evaluate.py`
 - `src/serve.py`
 - `src/train.py`
-- `studio.yaml`
-- `template.yaml`
 
 ## New
 - `app/__init__.py`
+- `app/azure_ai.py`
 - `app/redaction.py`
 - `app/triage.py`
 - `app/validation.py`
-- `app-iam.yaml`
+- `azure/code/score.py`
+- `azure/conda.yml`
+- `azure/deployment.yml`
+- `azure/endpoint.yml`
+- `azure/environment.yml`
+- `azure/pipeline.yml`
 - `data/bug_reports.csv`
 - `docs/architecture.dot`
 - `docs/architecture.png`
@@ -44,18 +35,19 @@ Renamed to the bug triage domain; new features, gate with two criteria, unit-tes
 - `docs/decision-note.md`
 - `docs/demo-script.md`
 - `docs/evidence/README.md`
-- `docs/proposal.md`
 - `events/report-ambiguous.json`
 - `events/report-injection.json`
 - `events/report-invalid.json`
 - `events/report-sensitive.json`
 - `events/report.json`
-- `guardrail.yaml`
-- `requirements-app.txt`
 - `requirements-dev.txt`
+- `scripts/deploy-model.sh`
 - `scripts/gate-failure-demo.py`
+- `scripts/setup-azure.sh`
+- `scripts/setup-github.sh`
 - `scripts/verify-endpoint.sh`
 - `src/gate.py`
+- `src/register.py`
 - `tests/conftest.py`
 - `tests/test_gate.py`
 - `tests/test_triage.py`
@@ -63,4 +55,4 @@ Renamed to the bug triage domain; new features, gate with two criteria, unit-tes
 ## Who did what
 The new and adapted files were drafted with AI assistance (Claude).
 
-My own work (complete before submitting): TODO - for example review, changes, AWS deployment, testing and evidence.
+My own work (complete before submitting): TODO.

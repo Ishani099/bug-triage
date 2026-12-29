@@ -3,19 +3,11 @@
 import argparse
 import json
 from pathlib import Path
-import tarfile
 
 import joblib
 from sklearn.metrics import accuracy_score, classification_report
 
 from dataset import split_reports
-
-
-def archive_member(archive, name):
-    for member in archive.getmembers():
-        if member.isfile() and member.name.removeprefix("./") == name:
-            return archive.extractfile(member)
-    raise ValueError(f"Missing {name} in model archive")
 
 
 def main():
@@ -25,11 +17,8 @@ def main():
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
 
-    with tarfile.open(args.model, "r:gz") as archive:
-        with archive_member(archive, "triage_classifier.joblib") as model_file:
-            model = joblib.load(model_file)
-        with archive_member(archive, "model-version.txt") as version_file:
-            version = version_file.read().decode().strip()
+    model = joblib.load(args.model / "triage_classifier.joblib")
+    version = (args.model / "model-version.txt").read_text().strip()
 
     _, texts, _, labels = split_reports(args.data)
     predictions = model.predict(texts)

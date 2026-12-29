@@ -1,0 +1,52 @@
+# train -> evaluate -> gate and register. A failed gate fails the pipeline.
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineJob.schema.json
+type: pipeline
+display_name: bug-triage-train-evaluate-register
+experiment_name: bug-triage
+settings:
+  default_compute: azureml:cpu
+  force_rerun: true
+inputs:
+  data:
+    type: uri_file
+    path: ../data/bug_reports.csv
+  min_macro_f1: 0.75
+  min_class_recall: 0.65
+jobs:
+  train:
+    type: command
+    code: ../src
+    environment: azureml:bug-triage-env@latest
+    inputs:
+      data: ${{parent.inputs.data}}
+    outputs:
+      model:
+        type: uri_folder
+    command: >-
+      WORKSHOP_DATA_PATH=${{inputs.data}} WORKSHOP_MODEL_DIR=${{outputs.model}}
+      WORKSHOP_MODEL_VERSION=candidate python train.py
+  evaluate:
+    type: command
+    code: ../src
+    environment: azureml:bug-triage-env@latest
+    inputs:
+      data: ${{parent.inputs.data}}
+      model: ${{parent.jobs.train.outputs.model}}
+    outputs:
+      report:
+        type: uri_folder
+    command: >-
+      python evaluate.py --model ${{inputs.model}} --data ${{inputs.data}}
+      --report ${{outputs.report}}/evaluation.json
+  register:
+    type: command
+    code: ../src
+    environment: azureml:bug-triage-env@latest
+    inputs:
+      model: ${{parent.jobs.train.outputs.model}}
+      report: ${{parent.jobs.evaluate.outputs.report}}
+      min_macro_f1: ${{parent.inputs.min_macro_f1}}
+      min_class_recall: ${{parent.inputs.min_class_recall}}
+    command: >-
+      python register.py --model ${{inputs.model}} --report ${{inputs.report}}/evaluation.json
+      --min-macro-f1 ${{inputs.min_macro_f1}} --min-class-recall ${{inputs.min_class_recall}}

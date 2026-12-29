@@ -1,0 +1,10 @@
+$schema: https://azuremlschemas.azureedge.net/latest/managedOnlineDeployment.schema.json
+name: blue
+endpoint_name: bug-triage-ishani099
+model: azureml:bug-triage:1
+code_configuration:
+  code: ./code
+  scoring_script: score.py
+environment: azureml:bug-triage-env@latest
+instance_type: Standard_DS2_v2
+instance_count: 1

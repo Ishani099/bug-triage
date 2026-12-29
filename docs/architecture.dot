@@ -2,21 +2,21 @@ digraph g {
   rankdir=LR; nodesep=0.3; ranksep=0.5; fontname="Helvetica"; compound=true;
   node [shape=box, style="rounded,filled", fillcolor="#f4f6f8", fontname="Helvetica", fontsize=11];
   edge [fontname="Helvetica", fontsize=9];
-  subgraph cluster_build { label="Build (SageMaker Pipelines)"; style=dashed;
-    data [label="Synthetic CSV\n(S3)"]; train [label="Train"]; eval [label="Evaluate"];
-    gate [label="Gate: macro-F1,\nworst recall", shape=diamond]; fail [label="Fail step", fillcolor="#fde8e8"];
+  subgraph cluster_build { label="Build (Azure ML pipeline)"; style=dashed;
+    data [label="Synthetic CSV\n(data asset)"]; train [label="Train"]; eval [label="Evaluate"];
+    gate [label="Gate: macro-F1,\nworst recall", shape=diamond]; fail [label="Pipeline fails", fillcolor="#fde8e8"];
     data -> train -> eval -> gate; gate -> fail [label="below"]; }
   subgraph cluster_release { label="Release"; style=dashed;
-    reg [label="Model Registry\nmanual approval"]; cicd [label="GitHub Actions\n(OIDC)"];
+    reg [label="Azure ML model\napproval tag"]; cicd [label="GitHub Actions\n(OIDC)"];
     reg -> cicd [label="approved ARN"]; }
   gate -> reg [label="pass"];
   subgraph cluster_run { label="Run time"; style=dashed;
-    user [label="Bug report"]; redact [label="App: mask PII\nand secrets", fillcolor="#e6f4ea"];
-    ep [label="SageMaker\nendpoint"]; br [label="Bedrock Nova 2 Lite\n+ Guardrails"];
+    user [label="Bug report"]; redact [label="App: mask secrets,\nAzure Language names", fillcolor="#e6f4ea"];
+    ep [label="Azure ML online\nendpoint"]; br [label="Azure OpenAI gpt-4.1-mini\n+ Prompt Shields, content filter"];
     val [label="App: validate\noutput", fillcolor="#e6f4ea"];
     human [label="Ticket for\nhuman review"];
     user -> redact;
-    redact -> ep [label="SigV4"]; redact -> br [label="SigV4"];
+    redact -> ep [label="endpoint key"]; redact -> br [label="API key"];
     ep -> val [label="team, score"]; br -> val [label="draft"];
     val -> human [label="valid, or safe fallback"]; }
   cicd -> ep [label="deploy"];

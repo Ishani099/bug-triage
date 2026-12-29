@@ -1,28 +1,15 @@
-# Cost and cleanup
+# Cleanup
 
-The real-time endpoint bills for as long as it exists, even when idle. Delete it as soon as the evidence is captured. Run in the same account and Region as deployment, in this order.
+The online endpoint uses credit for as long as it exists. After the evidence is captured:
 
 ```bash
-stack=bug-triage
-del() { aws cloudformation delete-stack --stack-name "$1" && aws cloudformation wait stack-delete-complete --stack-name "$1"; }
-
-del "$stack"              # endpoint
-del "$stack-guardrail"
-del "$stack-studio"
-del "$stack-pipeline"
-
-# the model group must be empty first
-for arn in $(aws sagemaker list-model-packages --model-package-group-name "$stack-registry" \
-    --model-package-type Versioned --query 'ModelPackageSummaryList[].ModelPackageArn' --output text); do
-  aws sagemaker delete-model-package --model-package-name "$arn"
-done
-del "$stack-registry"
-del "$stack-github-iam"
-
-bucket=$(aws cloudformation describe-stacks --stack-name "$stack-assets" \
-  --query "Stacks[0].Outputs[?OutputKey=='ArtifactBucket'].OutputValue | [0]" --output text)
-aws s3 rm "s3://$bucket" --recursive
-del "$stack-assets"
+az ml online-endpoint delete -n bug-triage-ishani099 -g bug-triage -w bug-triage-ml --yes
 ```
 
-If you attached the `app-iam.yaml` policy, detach it and delete its stack. Check that `aws sagemaker list-endpoints` is empty. If the Studio stack fails to delete, remove the leftover NFS security groups in its VPC and retry.
+When everything, including the video, is finished, delete the whole group (this removes the workspace, the AI resource and the identity):
+
+```bash
+az group delete -n bug-triage --yes
+```
+
+Check **All resources** is empty and look at Cost analysis the next day.

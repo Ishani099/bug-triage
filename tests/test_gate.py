@@ -46,19 +46,23 @@ def test_current_model_passes(tmp_path):
     env = {**os.environ, "WORKSHOP_MODEL_DIR": str(tmp_path), "WORKSHOP_MODEL_VERSION": "test",
            "WORKSHOP_DATA_PATH": str(DATA)}
     subprocess.run([sys.executable, ROOT / "src/train.py"], env=env, check=True)
-    subprocess.run(["tar", "-czf", tmp_path / "model.tar.gz", "-C", tmp_path,
-                    "triage_classifier.joblib", "model-version.txt"], check=True)
-    subprocess.run([sys.executable, ROOT / "src/evaluate.py", "--model", tmp_path / "model.tar.gz",
+    subprocess.run([sys.executable, ROOT / "src/evaluate.py", "--model", tmp_path,
                     "--data", DATA, "--report", tmp_path / "evaluation.json"], check=True)
     assert check(json.loads((tmp_path / "evaluation.json").read_text())) == []
 
 
-def test_pipeline_definition_uses_the_same_thresholds():
-    out = subprocess.run(
-        [sys.executable, ROOT / "scripts/pipeline-definition.py", *"abcdefghij"],
-        check=True, capture_output=True, text=True).stdout
-    definition = json.loads(out)
-    assert {p["Name"]: p["DefaultValue"] for p in definition["Parameters"]} == {
-        f"Minimum_{k}": v for k, v in THRESHOLDS.items()}
-    assert len(definition["Steps"][2]["Arguments"]["Conditions"]) == len(THRESHOLDS)
+def test_register_step_refuses_a_failing_model(tmp_path):
+    report = {"multiclass_classification_metrics": {
+        "macro_f1": {"value": 0.50}, "min_class_recall": {"value": 0.30}}}
+    (tmp_path / "r.json").write_text(json.dumps(report))
+    result = subprocess.run(
+        [sys.executable, ROOT / "src/register.py", "--model", tmp_path, "--report",
+         tmp_path / "r.json", "--min-macro-f1", "0.75", "--min-class-recall", "0.65"],
+        capture_output=True, text=True)
+    assert result.returncode != 0 and "not registered" in result.stderr
 
+
+def test_pipeline_uses_the_same_thresholds():
+    pipeline = (ROOT / "azure/pipeline.yml").read_text()
+    for name, value in THRESHOLDS.items():
+        assert f"  min_{name.removeprefix('min_')}: {value}\n" in pipeline

@@ -1,0 +1,12 @@
+name: bug-triage
+channels: [conda-forge]
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - scikit-learn==1.7.2
+      - numpy==2.3.5
+      - joblib==1.6.0
+      - mlflow-skinny==2.22.0
+      - azureml-mlflow==1.60.0.post1
+      - azureml-inference-server-http
