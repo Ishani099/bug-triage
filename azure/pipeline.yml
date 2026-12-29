@@ -22,9 +22,9 @@ jobs:
     outputs:
       model:
         type: uri_folder
-    command: >-
-      WORKSHOP_DATA_PATH=${{inputs.data}} WORKSHOP_MODEL_DIR=${{outputs.model}}
-      WORKSHOP_MODEL_VERSION=candidate python train.py
+    environment_variables:
+      WORKSHOP_MODEL_VERSION: candidate
+    command: python train.py ${{inputs.data}} ${{outputs.model}}
   evaluate:
     type: command
     code: ../src
