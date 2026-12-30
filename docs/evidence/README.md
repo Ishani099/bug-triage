@@ -1,15 +1,19 @@
-# Evidence checklist
+# Evidence
 
-| Done | File | Shows | Rubric |
-|---|---|---|---|
-| [ ] | 01-pipeline.png | Successful pipeline graph | Automated pipeline |
-| [ ] | 02-gate.png | register step log "GATE PASSED" | Gate |
-| [ ] | 03-gate-fail.png | Local rejection (and cloud failure if run) | Failure test |
-| [ ] | 04-model.png | Model versions and approval tag | Registry and approval |
-| [ ] | 05-deploy.png | Deploy workflow run | CI/CD |
-| [ ] | 06-verify.png | verify-endpoint.sh output | Authenticated inference |
-| [ ] | 07-fm.png | Successful triage output | FM integration, validation |
-| [ ] | 08-pii.png | Masked sensitive example | PII |
-| [ ] | 09-safety.png | Injection example and content filter settings | Safety |
-| [ ] | 10-failure.png | Dependency failure output | Failure handling |
-| [ ] | 11-ci.png | Green CI run | Reproducibility |
+| File | Shows |
+|---|---|
+| [01-pipeline.png](01-pipeline.png) | Completed train, evaluate, register pipeline |
+| [02-gate.png](02-gate.png) | Register step log: GATE PASSED |
+| [03-gate-fail-tests.png](03-gate-fail-tests.png) | Local gate tests, including rejection of bad models |
+| [04a-model-pending.png](04a-model-pending.png) | Registered version 1, approval Pending |
+| [04b-model-approve-command.png](04b-model-approve-command.png) | Approval command |
+| [04c-model-approved.png](04c-model-approved.png) | Version 1, approval Approved |
+| [05-deploy.png](05-deploy.png) | Deploy approved model workflow succeeded |
+| [06-verify.png](06-verify.png) | Call with key succeeds, without key returns 403 |
+| [07-fm.png](07-fm.png) | Foundation model ticket draft |
+| [08-pii.png](08-pii.png) | Fabricated sensitive data masked |
+| [09-safety.png](09-safety.png) | Injection report blocked by the content filter |
+| [09b-safety-tests.png](09b-safety-tests.png) | Local safety and failure tests |
+| [10-failure.png](10-failure.png) | Foundation model unavailable, routing kept |
+| [10b-manual-triage.png](10b-manual-triage.png) | Low confidence goes to manual triage |
+| [11-ci.png](11-ci.png) | CI run on the current code |
